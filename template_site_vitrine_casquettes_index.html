@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Casquettes — Collection</title>
+  <meta name="description" content="Vitrine des casquettes artisanales - modèles, photos et contact." />
+  <style>
+    :root{--accent:#1f6feb;--muted:#6b7280;--bg:#f7f7fb}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;background:var(--bg);color:#111}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6ee7b7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:14px;color:var(--muted);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .hero h1{font-size:32px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:10px 16px;background:var(--accent);color:white;border-radius:10px;text-decoration:none}
+    .badge{display:inline-block;padding:6px 10px;background:white;border-radius:999px;border:1px solid rgba(0,0,0,0.06);font-size:13px;margin-bottom:12px}
+    .preview{background:white;border-radius:12px;padding:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    .preview img{width:100%;height:auto;border-radius:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:white;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04);display:flex;flex-direction:column}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .meta h3{margin:0;font-size:16px}
+    .meta small{color:var(--muted)}
+    .price{font-weight:700}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:none;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white;border:none}
+    footer{margin-top:30px;padding:18px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    .contact{display:flex;gap:12px;align-items:center}
+    .social a{margin-left:8px;color:var(--muted);text-decoration:none}
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;border-radius:12px;max-width:900px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(2,6,23,0.5)}
+    .modal img{width:48%;height:auto;border-radius:8px;float:right;margin-left:12px}
+    .close{float:right;background:#eee;border-radius:8px;padding:6px 8px;cursor:pointer}
+    /* responsive */
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}.modal img{width:100%;float:none;margin:12px 0}.preview{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <div style="font-weight:700">Casquettes</div>
+          <div style="font-size:13px;color:var(--muted)">Collection artisanale</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#collection">Collection</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">Nouveauté • Édition limitée</span>
+        <h1>Casquettes stylées, fabrication locale</h1>
+        <p>Présentez vos modèles, matières et photos. Boutique, lookbook ou simple vitrine — un site clair aide vos visiteurs à choisir.</p>
+        <a class="cta" href="#collection">Voir la collection</a>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Besoin d'une boutique ? Intégration possible avec Stripe, PayPal ou Shopify.</div>
+      </div>
+      <aside class="preview">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Preview casquette">
+      </aside>
+    </section>
+
+    <section id="collection">
+      <h2 style="margin:0 0 12px">Collection</h2>
+      <div class="grid">
+        <!-- product card template -->
+        <article class="card" data-name="Casquette Trucker Noir" data-price="28€" data-desc="Trucker classique, filet respirant.">
+          <img src="https://images.unsplash.com/photo-1520975916208-7d2f12f1b3b8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Casquette 1">
+          <div class="meta">
+            <h3>Casquette Trucker</h3>
+            <small class="price">28€</small>
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Couleurs: noir, kaki</div>
+          <div class="actions">
+            <button class="btn" onclick="openModal(this)">Voir</button>
+            <button class="btn btn-primary" onclick="buyNow('Casquette Trucker',28)">Commander</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="Casquette Snapback Denim" data-price="32€" data-desc="Denim premium, broderie discrète.">
+          <img src="https://images.unsplash.com/photo-1530186592314-5a3d2e3b6b81?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Casquette 2">
+          <div class="meta">
+            <h3>Snapback Denim</h3>
+            <small class="price">32€</small>
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Broderie: logo</div>
+          <div class="actions">
+            <button class="btn" onclick="openModal(this)">Voir</button>
+            <button class="btn btn-primary" onclick="buyNow('Snapback Denim',32)">Commander</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="Casquette Baseball Beige" data-price="26€" data-desc="Coton bio, fermeture réglable.">
+          <img src="https://images.unsplash.com/photo-1534167581643-9e0b4e5b2f5f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Casquette 3">
+          <div class="meta">
+            <h3>Baseball Beige</h3>
+            <small class="price">26€</small>
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Matière: coton bio</div>
+          <div class="actions">
+            <button class="btn" onclick="openModal(this)">Voir</button>
+            <button class="btn btn-primary" onclick="buyNow('Baseball Beige',26)">Commander</button>
+          </div>
+        </article>
+
+        <!-- add more cards as needed -->
+      </div>
+    </section>
+
+    <section id="apropos" style="margin-top:18px">
+      <h2>À propos</h2>
+      <p style="color:var(--muted);max-width:760px">Marque locale créée en 20XX — production courte, matières sélectionnées, personnalisation possible. Si tu veux vendre directement depuis le site, je peux intégrer un panier simple avec Stripe Checkout ou te montrer comment connecter Shopify.</p>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <strong>Contact</strong>
+        <div style="color:var(--muted);font-size:13px">Email: <a href="mailto:contact@casquettes.example">contact@casquettes.example</a></div>
+      </div>
+      <div class="contact">
+        <div class="social">Suivez-nous:
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close" onclick="closeModal(event)">✕</button>
+      <h3 id="modal-title">Titre produit</h3>
+      <p id="modal-desc" style="color:var(--muted)">Description produit</p>
+      <img id="modal-img" src="" alt="Image produit">
+      <div style="clear:both"></div>
+      <div style="margin-top:12px">
+        <strong id="modal-price">0€</strong>
+        <div style="margin-top:8px">
+          <button class="btn btn-primary" onclick="buyNowFromModal()">Commander</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(button){
+      const card = button.closest('.card');
+      const title = card.dataset.name || card.querySelector('h3').innerText;
+      const price = card.dataset.price || card.querySelector('.price').innerText;
+      const desc = card.dataset.desc || '';
+      const img = card.querySelector('img').src;
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-price').innerText = price;
+      document.getElementById('modal-desc').innerText = desc;
+      const mi = document.getElementById('modal-img'); mi.src = img; mi.alt = title;
+      document.getElementById('modal').style.display = 'flex';
+      // stop background scroll
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e){
+      if(e && e.target && e.target.id !== 'modal'){
+        // clicked inside modal (like close button)
+      }
+      document.getElementById('modal').style.display = 'none';
+      document.body.style.overflow = '';
+      e && e.stopPropagation && e.stopPropagation();
+    }
+    function buyNow(name,price){
+      // exemple minimal: ouvrir mailto (substitute with Stripe / panier réel si besoin)
+      const subject = encodeURIComponent('Commande: '+name);
+      const body = encodeURIComponent('Bonjour,\n\nJe souhaite commander:\n- Produit: '+name+'\n- Prix: '+price+'\n\nMerci.');
+      window.location.href = 'mailto:contact@casquettes.example?subject='+subject+'&body='+body;
+    }
+    function buyNowFromModal(){
+      const title = document.getElementById('modal-title').innerText;
+      const price = document.getElementById('modal-price').innerText;
+      buyNow(title,price);
+    }
+  </script>
+</body>
+</html>
